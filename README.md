@@ -1,6 +1,7 @@
-# RaHo Tech – Gestion des besoins internes
+# RaHo Tech : Gestion des besoins internes
 
 Application web de gestion des demandes internes au sein d’une organisation.
+
 Les collaborateurs (Demandeurs) peuvent créer et suivre leurs demandes, les Validateurs les approuvent ou les rejettent, et les Administrateurs pilotent l’ensemble du processus.
 
 ## Fonctionnalités principales
@@ -14,60 +15,40 @@ Les collaborateurs (Demandeurs) peuvent créer et suivre leurs demandes, les Val
 
 ## Technologies utilisées
 
-- PHP (orienté MVC léger)
+- PHP (architecture MVC légère)
 - MySQL
-- HTML, CSS, Bootstrap
-- JavaScript (Bootstrap, éventuellement Chart.js)
+- HTML, CSS, Bootstrap 5
+- JavaScript, Chart.js (graphiques des tableaux de bord)
 - Trello (gestion de projet)
 - dbdiagram / DBML (modélisation de la base)
 
 ## Installation
 
-1. Cloner le dépôt :
+1. Cloner le dépôt dans le dossier web du serveur local (ex. `htdocs` pour XAMPP), sous le nom `gestion_besoins` :
 
-git clone https://github.com/rajaeelkamili/gestion-besoins-raho-tech.git
+   ```bash
+   git clone https://github.com/rajaeelkamili/gestion-besoins-raho-tech.git gestion_besoins
+   ```
 
-2. Créer une base de données MySQL (ex. `gestion_besoins`).
+2. Importer le script `sql/schema.sql` via phpMyAdmin. Il crée la base `gestion_besoins`, les tables et les données de test.
 
-3. Importer le script SQL fourni dans `database/` (structure + données de test) via phpMyAdmin.
+   > Attention : le script supprime d'abord la base `gestion_besoins` si elle existe déjà.
 
-4. Configurer la connexion dans `config/database.php` :
+3. Si besoin, adapter la connexion à MySQL et l'URL de base (`BASE_URL`) dans `config/database.php`.
 
-$dbHost = 'localhost';
-$dbName = 'gestion_besoins';
-$dbUser = 'root';
-$dbPass = '';
-
-
-5. Placer le projet dans le dossier web de votre serveur local (ex. `htdocs` pour XAMPP).
-
-6. Accéder à l’application via :
-
-`http://localhost/gestion_besoins/index.php`
+4. Ouvrir l'application : `http://localhost/gestion_besoins/index.php`
 
 ## Comptes de test
 
-- Administrateur  
-- Login : admin@rahotech.ma  
-- Mot de passe : admin123
+Ces comptes fictifs sont créés par `sql/schema.sql`, pour un usage local uniquement. Leur mot de passe est `password`.
 
-- Validateur  
-- Login : chef@rahotech.ma  
-- Mot de passe : chef123
-
-- Demandeur  
-- Login : user@rahotech.ma  
-- Mot de passe : user123
+| Rôle | Email |
+|---|---|
+| Administrateur | `k.alami@rahotech.ma` |
+| Validateur | `m.tazi@rahotech.ma` |
+| Demandeur | `a.mansouri@rahotech.ma` |
 
 ## Auteurs
 
-- Rajae Elkamili  
+- Rajae Elkamili
 - Houda Riad
-
-Adapte les emails / mots de passe à ta base.
-
-Ensuite dans le terminal :
-
-git add README.md
-git commit -m "Add README with installation and test accounts"
-git push
